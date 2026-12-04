@@ -36,8 +36,8 @@ def main():
             # Coordinates range from -1 to 1, with (0, 0) at the center.
             glColor3f(1.0, 1.0, 1.0)
             glBegin(GL_LINES)
-            glVertex2f(-0.75, -0.5)
-            glVertex2f(0.75, 0.5)
+            glVertex2f(-0.75, 0.0)
+            glVertex2f(0.75, 0.0)
             glEnd()
 
             glfw.swap_buffers(window)
