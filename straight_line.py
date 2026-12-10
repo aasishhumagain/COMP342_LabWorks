@@ -1,15 +1,40 @@
+from ctypes import POINTER, WinDLL, byref
+from ctypes.wintypes import BOOL, DWORD, HDC, LPCSTR, SIZE
+
 import glfw
 from OpenGL.GL import (
     GL_COLOR_BUFFER_BIT,
     GL_LINES,
     glBegin,
+    glCallList,
     glClear,
     glClearColor,
     glColor3f,
     glEnd,
+    glGenLists,
+    glRasterPos2f,
     glVertex2f,
     glViewport,
 )
+
+
+def load_label(text):
+    opengl = WinDLL("opengl32")
+    gdi = WinDLL("gdi32")
+    opengl.wglGetCurrentDC.restype = HDC
+    opengl.wglUseFontBitmapsA.argtypes = (HDC, DWORD, DWORD, DWORD)
+    opengl.wglUseFontBitmapsA.restype = BOOL
+    gdi.GetTextExtentPoint32A.argtypes = (HDC, LPCSTR, DWORD, POINTER(SIZE))
+    gdi.GetTextExtentPoint32A.restype = BOOL
+    # Measure the same Windows device-context font that OpenGL will draw.
+    size = SIZE()
+    device_context = opengl.wglGetCurrentDC()
+    glyph_base = glGenLists(95)
+    if not gdi.GetTextExtentPoint32A(device_context, text, len(text), byref(size)):
+        raise RuntimeError("Could not measure the label.")
+    if not opengl.wglUseFontBitmapsA(device_context, 32, 95, glyph_base):
+        raise RuntimeError("Could not create OpenGL font bitmaps.")
+    return [glyph_base + character - 32 for character in text], size.cx
 
 
 def main():
@@ -27,6 +52,7 @@ def main():
         glfw.make_context_current(window)
         glfw.swap_interval(1)
         glClearColor(0.08, 0.08, 0.08, 1.0)
+        label, label_width = load_label(b"Aasish")
 
         while not glfw.window_should_close(window):
             width, height = glfw.get_framebuffer_size(window)
@@ -39,6 +65,11 @@ def main():
             glVertex2f(-0.75, 0.0)
             glVertex2f(0.75, 0.0)
             glEnd()
+
+            if width > 0:
+                glRasterPos2f(-label_width / width, 0.08)
+                for glyph in label:
+                    glCallList(glyph)
 
             glfw.swap_buffers(window)
             glfw.poll_events()
