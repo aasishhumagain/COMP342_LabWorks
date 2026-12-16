@@ -75,7 +75,7 @@ def main():
         glOrtho(0, 27, 0, 7, -1, 1)
 
         while not glfw.window_should_close(window):
-            # Center the 27 by 7 grid with a three-unit margin on each side.
+            # Center the 27 by 7 grid with a thre   e-unit margin on each side.
             width, height = glfw.get_framebuffer_size(window)
             scale = min(width / 33, height / 13)
             w, h = int(27 * scale), int(7 * scale)
