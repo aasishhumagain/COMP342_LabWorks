@@ -8,11 +8,9 @@ These seven Python programs use OpenGL to draw lines, letters, a circle and two 
 
 | Folder | Contents |
 | --- | --- |
-| [Lab_1](Lab_1/) | Two exercises on drawing a straight line and writing a name with filled polygons. |
-| [Lab_2](Lab_2/) | Five exercises on line drawing, circles and charts. The shared [lab_window.py](Lab_2/lab_window.py) opens the window, converts coordinates and draws points and labels. |
-| [Lab_Reports](Lab_Reports/) | The [Lab 1 report](Lab_Reports/comp_342_1.pdf) includes the question, source code and output for the name exercise. |
-| [output/pdf](output/pdf/) | A [printable copy of this README](output/pdf/readme.pdf) in 11-point Times New Roman. |
-| \_\_pycache\_\_ | Python stores compiled copies of imported modules here. |
+| [Lab_1](Lab_1/) | Two programs draw a straight line and spell Aasish with filled polygons. |
+| [Lab_2](Lab_2/) | Five exercises cover DDA and Bresenham lines, the midpoint circle, a histogram and a pie chart. They share [lab_window.py](Lab_2/lab_window.py) for window setup, coordinate conversion and drawing points and labels. |
+| [Lab_Reports](Lab_Reports/) | The [Lab 1 report](Lab_Reports/comp_342_1.pdf) shows the code and output for the polygon name exercise. The [Lab 2 report](Lab_Reports/comp_342_2.pdf) includes the algorithm, output and conclusion for each of the five exercises. |
 
 <h2 style="font-size: 11pt;">Lab 1 conclusions</h2>
 
