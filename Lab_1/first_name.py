@@ -1,3 +1,22 @@
+"""Algorithm for writing Aasish using polygons
+
+- Initialize GLFW and create an OpenGL window.
+- Set a dark background and use glOrtho() to make a 27 by 7 drawing area.
+- Center the drawing area using glViewport() and clear the window.
+- Set the fill color to blue using glColor3f(0.20, 0.45, 1.00).
+- For each stroke of a letter, use the polygon() function.
+  - Start the polygon with glBegin(GL_POLYGON).
+  - Pass each corner (x, y) to glVertex2f(x, y) in order.
+  - Call glEnd() to finish the filled polygon.
+- Draw A using two slanted polygons and a rectangular crossbar.
+- Use five rectangles to draw the lowercase a.
+- Call draw_s(11) to draw the first s.
+- Draw i using one rectangle for the stem and another for the dot.
+- Call draw_s(18) to draw the second s.
+- Draw h using two vertical rectangles and one horizontal rectangle.
+- Display the name and keep it centered until the window is closed.
+"""
+
 import glfw
 from OpenGL.GL import (
     GL_COLOR_BUFFER_BIT,
@@ -75,7 +94,7 @@ def main():
         glOrtho(0, 27, 0, 7, -1, 1)
 
         while not glfw.window_should_close(window):
-            # Center the 27 by 7 grid with a thre   e-unit margin on each side.
+            # Center the 27 by 7 grid with a three-unit margin on each side.
             width, height = glfw.get_framebuffer_size(window)
             scale = min(width / 33, height / 13)
             w, h = int(27 * scale), int(7 * scale)

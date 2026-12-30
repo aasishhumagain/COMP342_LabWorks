@@ -1,3 +1,18 @@
+"""Algorithm for drawing a straight line using OpenGL
+
+- Initialize GLFW and create a 640 by 480 OpenGL window.
+- Set a dark background and use load_label() to find the width of "Aasish".
+- Clear the window and set the drawing color to white.
+- Start drawing the line with glBegin(GL_LINES).
+- Set the starting point using glVertex2f(-0.75, 0.0).
+- Set the ending point using glVertex2f(0.75, 0.0).
+- Call glEnd(). Both points have the same y-coordinate, so the line is horizontal.
+- Center the name above the line using glRasterPos2f(-label_width / width, 0.08).
+- Use a for loop to draw each letter with glCallList().
+- Display the line and the name using glfw.swap_buffers(window).
+- Keep the window open until the user closes it, then call glfw.terminate().
+"""
+
 from ctypes import POINTER, WinDLL, byref
 from ctypes.wintypes import BOOL, DWORD, HDC, LPCSTR, SIZE
 
