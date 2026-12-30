@@ -1,12 +1,28 @@
 """3. Midpoint circle drawing algorithm
 
 Algorithm
-1. Convert the normalized center and radius to grid units.
-2. Start at x = 0, y = radius and set the decision value p = 1 - radius.
-3. Plot all eight reflections of (x, y) around the center.
-4. Increase x by 1. If p < 0, add 2*x + 1 to p.
-   Otherwise, decrease y by 1 and add 2*(x - y) + 1 to p.
-5. Repeat steps 3 and 4 while x <= y.
+- Initialize GLFW and create a 600 by 600 OpenGL window.
+- Set the background to white and the circle color to blue.
+- Define the center (cx, cy) = (0, 0) and radius = 0.7 in normalized units.
+- Set SCALE = 300. Multiply the center coordinates and radius by SCALE
+  and round each result to the nearest integer.
+- Initialize x = 0 and y = the radius in grid units.
+- Calculate the initial decision parameter p = 1 - y.
+- Repeat the following steps while x <= y.
+  - Save the eight points obtained by reflecting (x, y) around the center.
+    (cx + x, cy + y)    (cx - x, cy + y)
+    (cx + x, cy - y)    (cx - x, cy - y)
+    (cx + y, cy + x)    (cx - y, cy + x)
+    (cx + y, cy - x)    (cx - y, cy - x)
+  - Increase x by 1.
+  - If p < 0, update p = p + 2 * x + 1.
+  - Otherwise, decrease y by 1 and update p = p + 2 * (x - y) + 1.
+- Begin drawing the circle using glBegin(GL_POINTS).
+- Plot each saved point using glVertex2f(x / SCALE, y / SCALE).
+- End the drawing operation using glEnd().
+- Display the circle using glfw.swap_buffers(window).
+- Keep the window open until the user closes it.
+- Call glfw.terminate() to end the program.
 """
 
 from OpenGL.GL import glColor3f

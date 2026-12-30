@@ -1,11 +1,30 @@
 """5. Pie chart using OpenGL
 
 Algorithm
-1. Count the students in each travel-time group and find the total.
-2. Find each slice's angle using (group count / total) * 360 degrees.
-3. Start a triangle fan at the center of the circle.
-4. Use cosine and sine to plot the arc from the start angle to the end angle.
-5. Label the slice and use its end angle as the next slice's start angle.
+- Initialize GLFW and create a 600 by 600 OpenGL window.
+- Count the students in each travel-time interval using count_students().
+  The sample frequencies are [2, 4, 7, 5, 2].
+- Calculate the total number of students using total = sum(counts).
+- Set the center to (0, 0), the radius to 0.75 and the starting angle to
+  start = 0 degrees.
+- Repeat the following steps for each interval i, starting at i = 0.
+  - Calculate the fraction using fraction = counts[i] / total.
+  - Calculate the slice angle in degrees using angle = fraction * 360.
+  - Select a color for the slice using glColor3f().
+  - Begin drawing the slice using glBegin(GL_TRIANGLE_FAN).
+  - Plot the center using glVertex2f(0, 0).
+  - For each step from 0 to 100, calculate a point on the arc.
+    - Convert the angle to radians using
+      direction = radians(start + angle * step / 100).
+    - Calculate x = radius * cos(direction) and y = radius * sin(direction).
+    - Plot the point using glVertex2f(x, y).
+  - End the slice using glEnd().
+  - Find the middle of the slice using middle = radians(start + angle / 2).
+  - Display the interval and its percentage, fraction * 100, inside the slice.
+  - Update start = start + angle for the next slice.
+- Display the chart title and show the pie chart using glfw.swap_buffers(window).
+- Keep the window open until the user closes it.
+- Call glfw.terminate() to end the program.
 """
 
 from math import cos, radians, sin

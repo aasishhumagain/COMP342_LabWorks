@@ -1,12 +1,40 @@
 """2. Bresenham's line drawing algorithm
 
 Algorithm
-1. Convert the endpoints to grid coordinates and plot the first point.
-2. Find the absolute distances dx and dy and the direction of each axis.
-3. For |m| < 1, start with p = 2*dy - dx. Move one step in x each time.
-   If p >= 0, also step in y and subtract 2*dx from p. Then add 2*dy.
-4. For |m| >= 1 or a vertical line, swap the roles of x and y in step 3.
-5. Plot each new point until the endpoint is reached.
+- Initialize GLFW and create a 600 by 600 OpenGL window.
+- Define the starting point (x1, y1) and ending point (x2, y2)
+  using normalized coordinates between -1 and 1.
+- Convert each coordinate to a grid value using round(coordinate * SCALE),
+  where SCALE = 300.
+- Store the grid endpoints as (x, y) and (end_x, end_y).
+- Calculate dx = abs(end_x - x) and dy = abs(end_y - y).
+- Set step_x to 1 if end_x > x. Otherwise, set it to -1.
+- Set step_y to 1 if end_y > y. Otherwise, set it to -1.
+- Save the starting point (x, y).
+
+Case 1. Gentle slope, |m| < 1 (dx > dy)
+- Initialize the decision parameter p = 2 * dy - dx.
+- Repeat the following steps dx times.
+  - Update x = x + step_x.
+  - If p >= 0, update y = y + step_y and p = p - 2 * dx.
+  - Update p = p + 2 * dy.
+  - Save the new point (x, y).
+
+Case 2. Steep slope, |m| >= 1, or a vertical line (dy >= dx)
+- Initialize the decision parameter p = 2 * dx - dy.
+- Repeat the following steps dy times.
+  - Update y = y + step_y.
+  - If p >= 0, update x = x + step_x and p = p - 2 * dy.
+  - Update p = p + 2 * dx.
+  - Save the new point (x, y).
+
+Display
+- Begin drawing each line using glBegin(GL_POINTS).
+- Plot each saved point using glVertex2f(x / SCALE, y / SCALE).
+- End the drawing operation using glEnd().
+- Label the two lines and display them using glfw.swap_buffers(window).
+- Keep the window open until the user closes it.
+- Call glfw.terminate() to end the program.
 """
 
 from OpenGL.GL import glColor3f

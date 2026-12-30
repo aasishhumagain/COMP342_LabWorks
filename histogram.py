@@ -1,11 +1,33 @@
 """4. Histogram using the DDA line function
 
 Algorithm
-1. Record each student's travel time in minutes.
-2. Group the times into 10-minute intervals and count each group.
-3. Divide the available height by the largest count to get one student's height.
-4. Draw each bar as a stack of horizontal DDA lines, one per grid row.
-5. Draw the axes using DDA and label the intervals and frequencies.
+- Initialize GLFW and create a 600 by 600 OpenGL window.
+- Store the travel times of 20 students in the list TIMES.
+- Divide the times into five intervals of 0-9, 10-19, 20-29, 30-39
+  and 40-49 minutes.
+- Initialize the frequency of each interval to zero.
+- Repeat the following steps for every travel time.
+  - Find the interval using group = minutes // 10.
+  - Increase counts[group] by 1.
+- The sample data gives counts = [2, 4, 7, 5, 2].
+- Set the base of the bars to bottom = -0.70 and the grid scale to 300.
+- Calculate the width of each bar using bar_width = 1.50 / len(GROUPS).
+- Calculate the height per student using unit_height = 1.30 / max(counts).
+- Repeat the following steps for each interval i, starting at i = 0.
+  - Calculate left = -0.75 + i * bar_width and right = left + bar_width.
+  - Calculate the bar height using height = counts[i] * unit_height.
+  - Select the color of the bar using glColor3f().
+  - Starting at row = 0, draw round(height * SCALE) horizontal lines.
+    - Calculate y = bottom + row / SCALE.
+    - Use the DDA function to draw a line from (left, y) to (right, y).
+    - Increase row by 1.
+  - Display the interval below the bar.
+- Draw the horizontal and vertical axes using the DDA line function.
+- Label the horizontal axis with travel time and the vertical axis with
+  the number of students. Mark the frequencies from 0 to 7.
+- Display the histogram using glfw.swap_buffers(window).
+- Keep the window open until the user closes it.
+- Call glfw.terminate() to end the program.
 """
 
 from OpenGL.GL import glColor3f
